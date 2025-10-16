@@ -1,0 +1,45 @@
+.weather-loading {
+  padding: 1rem;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Outer container */
+.weather-block {
+  background-color: rgb(245, 243, 252);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+/* Inner layout */
+.weather-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Temperature text */
+.weather-temp {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+/* Text container */
+.weather-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title line */
+.weather-title {
+  font-size: 0.9rem;
+  color: #000;
+}
+
+/* Description text */
+.weather-desc {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #666;
+  max-width: 36ch;
+}

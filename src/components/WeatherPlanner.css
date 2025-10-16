@@ -1,0 +1,133 @@
+/* Wrapper: left + right panel */
+.weather-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+/* LEFT PANEL */
+.weather-intro {
+  flex: 0 0 35%; /* fixed ~35% width */
+  max-width: 400px;
+  background-color: #007bff;
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto; /* scroll if too long */
+  min-height: calc(100vh - 4rem);
+}
+
+.weather-intro h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.weather-intro p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.read-toggle {
+  align-self: flex-start;
+  margin-top: 1rem;
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.read-toggle:hover {
+  background-color: white;
+  color: #007bff;
+}
+
+/* RIGHT PANEL */
+.weather-wrapper main {
+  flex: 1; /* take remaining space */
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 4rem); /* full screen height minus padding */
+}
+
+/* WeatherBlock container */
+.weather-wrapper main > div:first-child {
+  margin-bottom: 1rem;
+}
+
+/* Activities grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+section h3 {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+section .divide-y > *:not(:last-child) {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ActivityCard */
+.activity-card {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  padding: 0.75rem 0;
+  cursor: pointer;
+}
+
+.activity-card-icon {
+  width: 7rem;
+  height: auto;
+  color: #555;
+}
+
+.activity-card h4 {
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.activity-card p {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+/* Responsive: stack columns on small screens */
+@media (max-width: 1024px) {
+  .weather-wrapper {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .weather-intro {
+    flex: none;
+    max-width: 100%;
+    min-height: auto;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-wrapper main {
+    max-height: none;
+  }
+}
